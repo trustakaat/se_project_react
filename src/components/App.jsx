@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import { apiKey } from "../utils/Keys.js";
 import { getItems, addItem, deleteItem } from "../utils/api";
+import { signup, signin, checkToken } from "../utils/auth";
 import Header from "./Header";
 import Main from "./Main";
 import Footer from "./Footer";
@@ -10,9 +11,13 @@ import ItemModal from "./ItemModal";
 import { filterWeatherData, getWeather } from "../utils/weatherApi";
 import "../blocks/App.css";
 import CurrentTemperatureUnitContext from "../contexts/CurrentTemperatureUnitContext.js";
+import CurrentUserContext from "../contexts/CurrentUserContext.js";
 import AddItemModal from "./AddItemModal.jsx";
+import LoginModal from "./LoginModal.jsx";
+import RegisterModal from "./RegisterModal.jsx";
 import Profile from "./Profile.jsx";
 import DeleteConfirmationModal from "./DeleteConfirmationModal.jsx";
+import ProtectedRoute from "./ProtectedRoute.jsx";
 
 function App() {
   const [weatherData, setWeatherData] = useState({
@@ -25,6 +30,9 @@ function App() {
   const [clothingItems, setClothingItems] = useState([]);
   const [toggle, setToggle] = useState(false);
   const [currentTemperatureUnit, setCurrentTemperatureUnit] = useState("F");
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [currentUser, setCurrentUser] = useState({});
+  const [isAuthChecked, setIsAuthChecked] = useState(false);
 
   const handleToggleClick = () => {
     setToggle(!toggle);
@@ -38,10 +46,50 @@ function App() {
       .catch(console.error);
   }, []);
 
+  useEffect(() => {
+    const token = localStorage.getItem("jwt");
+    if (!token) {
+      setIsAuthChecked(true);
+      return;
+    }
+
+    checkToken(token)
+      .then((user) => {
+        setIsLoggedIn(true);
+        setCurrentUser(user);
+      })
+      .catch(console.error)
+      .finally(() => setIsAuthChecked(true));
+  }, []);
+
+  const handleLogin = ({ email, password }) => {
+    return signin({ email, password })
+      .then((res) => {
+        if (res.token) {
+          localStorage.setItem("jwt", res.token);
+          return checkToken(res.token);
+        }
+      })
+      .then((user) => {
+        setCurrentUser(user);
+        setIsLoggedIn(true);
+        closeActiveModal();
+        //
+      })
+      .catch(console.error);
+  };
+
+  const handleRegistration = ({ name, avatar, email, password }) => {
+    signup({ name, avatar, email, password })
+      .then(() => handleLogin({ email, password }))
+      .catch(console.error);
+  };
+
   const handleAddItemSubmit = ({ name, imageUrl, weather }) => {
     const normalizedWeather = String(weather).toLowerCase();
+    const token = localStorage.getItem("jwt");
 
-    addItem({ name, imageUrl, weather: normalizedWeather })
+    addItem({ name, imageUrl, weather: normalizedWeather }, token)
       .then((newItem) => {
         const itemToAdd = {
           ...newItem,
@@ -54,7 +102,9 @@ function App() {
   };
 
   const handleDeleteItem = (id) => {
-    deleteItem(id)
+    const token = localStorage.getItem("jwt"); // NEW
+
+    deleteItem(id, token) // CHANGED
       .then(() => {
         setClothingItems((prevItems) =>
           prevItems.filter((item) => item._id !== id),
@@ -77,6 +127,14 @@ function App() {
 
   const handleAddClick = () => {
     setActiveModal("add-garment");
+  };
+
+  const handleRegisterClick = () => {
+    setActiveModal("register");
+  };
+
+  const handleLoginClick = () => {
+    setActiveModal("login");
   };
 
   const handleDeleteClick = () => {
@@ -126,62 +184,85 @@ function App() {
   }, []);
 
   return (
-    <div className="page">
-      <CurrentTemperatureUnitContext.Provider
-        value={{ currentTemperatureUnit, handleToggleSwitchChange }}
-      >
-        <div className="page__content">
-          <Header
-            handleAddClick={handleAddClick}
-            weatherData={weatherData}
-            toggle={toggle}
-            handleToggleClick={handleToggleClick}
-          />
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <Main
-                  weatherData={weatherData}
-                  handleCardClick={handleCardClick}
-                  clothingItems={clothingItems}
-                />
-              }
+    <CurrentUserContext.Provider value={currentUser}>
+      <div className="page">
+        <CurrentTemperatureUnitContext.Provider
+          value={{ currentTemperatureUnit, handleToggleSwitchChange }}
+        >
+          <div className="page__content">
+            <Header
+              handleAddClick={handleAddClick}
+              weatherData={weatherData}
+              toggle={toggle}
+              handleToggleClick={handleToggleClick}
+              handleLoginClick={handleLoginClick}
+              handleRegisterClick={handleRegisterClick}
             />
-            <Route
-              path="/profile"
-              element={
-                <Profile
-                  handleAddClick={handleAddClick}
-                  handleCardClick={handleCardClick}
-                  clothingItems={clothingItems}
-                />
-              }
-            />
-          </Routes>
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <Main
+                    weatherData={weatherData}
+                    handleCardClick={handleCardClick}
+                    clothingItems={clothingItems}
+                  />
+                }
+              />
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute
+                    isLoggedIn={isLoggedIn}
+                    isAuthChecked={isAuthChecked}
+                  >
+                    <Profile
+                      handleAddClick={handleAddClick}
+                      handleCardClick={handleCardClick}
+                      clothingItems={clothingItems}
+                    />
+                  </ProtectedRoute>
+                }
+              />
+            </Routes>
 
-          <Footer />
-        </div>
-        <AddItemModal
-          activeModal={activeModal}
-          onClose={closeActiveModal}
-          isOpen={activeModal === "add-garment"}
-          onAddItem={handleAddItemSubmit}
-        />
-        <ItemModal
-          handleDeleteClick={handleDeleteClick}
-          activeModal={activeModal}
-          card={selectedCard}
-          onClose={closeActiveModal}
-        />
-        <DeleteConfirmationModal
-          activeModal={activeModal}
-          card={selectedCard}
-          onClose={closeActiveModal}
-          handleDeleteItem={handleDeleteItem}
-        />
-      </CurrentTemperatureUnitContext.Provider>
-    </div>
+            <Footer />
+          </div>
+
+          <AddItemModal
+            activeModal={activeModal}
+            onClose={closeActiveModal}
+            isOpen={activeModal === "add-garment"}
+            onAddItem={handleAddItemSubmit}
+          />
+          <LoginModal
+            isOpen={activeModal === "login"}
+            onClose={closeActiveModal}
+            onLogin={handleLogin}
+          />
+
+          <RegisterModal
+            isOpen={activeModal === "register"}
+            onClose={closeActiveModal}
+            onRegister={handleRegistration}
+          />
+
+          <ItemModal
+            handleDeleteClick={handleDeleteClick}
+            activeModal={activeModal}
+            card={selectedCard}
+            onClose={closeActiveModal}
+            checkToken={checkToken}
+          />
+          <DeleteConfirmationModal
+            activeModal={activeModal}
+            card={selectedCard}
+            onClose={closeActiveModal}
+            handleDeleteItem={handleDeleteItem}
+          />
+        </CurrentTemperatureUnitContext.Provider>
+      </div>
+    </CurrentUserContext.Provider>
   );
 }
 

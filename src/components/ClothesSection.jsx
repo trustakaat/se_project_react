@@ -1,11 +1,17 @@
 import ItemCard from "./ItemCard.jsx";
 import "../blocks/ClothesSection.css";
+import { useContext } from "react";
+import CurrentUserContext from "../contexts/CurrentUserContext.js";
 
 export default function ClothesSection({
   handleAddClick,
   handleCardClick,
   clothingItems,
 }) {
+  const currentUser = useContext(CurrentUserContext);
+  const userItems = clothingItems.filter(
+    (item) => Boolean(currentUser._id) && item.owner === currentUser._id,
+  );
   return (
     <section className="clothes-section">
       <div className="clothes-section__text-wrapper">
@@ -19,7 +25,7 @@ export default function ClothesSection({
         </button>
       </div>
       <ul className="clothes-section__card-list">
-        {clothingItems.map((item) => {
+        {userItems.map((item) => {
           return (
             <ItemCard
               key={item._id}

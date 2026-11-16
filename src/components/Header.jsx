@@ -1,14 +1,30 @@
 import Logo from "../assets/Logo.svg";
-import Avatar from "../assets/avatar.svg";
 import "../blocks/Header.css";
 import ToggleSwitch from "./ToggleSwitch";
 import { Link } from "react-router-dom";
+import { useContext } from "react";
+import CurrentUserContext from "../contexts/CurrentUserContext.js";
 
-function Header({ handleAddClick, weatherData, toggle, handleToggleClick }) {
+function Header({
+  handleAddClick,
+  handleRegisterClick,
+  handleLoginClick,
+  weatherData,
+  toggle,
+  handleToggleClick,
+}) {
   const currentDate = new Date().toLocaleString("default", {
     month: "long",
     day: "numeric",
   });
+
+  const currentUser = useContext(CurrentUserContext);
+  const firstLetter = currentUser.name?.charAt(0).toUpperCase();
+  const displayName = (currentUser.name || "")
+    .split(" ")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+
   return (
     <header className="header">
       <div className="header__container-logo-date">
@@ -21,21 +37,47 @@ function Header({ handleAddClick, weatherData, toggle, handleToggleClick }) {
       </div>
 
       <ToggleSwitch toggle={toggle} handleToggleClick={handleToggleClick} />
-
-      <button
-        onClick={handleAddClick}
-        type="button"
-        className="header__add-clothes-btn"
-      >
-        + add clothes
-      </button>
-      <div className="header__user-container">
-        <Link to="/profile" className="header__username-link">
-          <p className="header__username">Terrence Tegegne</p>
-        </Link>
-
-        <img src={Avatar} alt="Terrence Tegegne" className="header__avatar" />
-      </div>
+      {currentUser.name ? (
+        <>
+          <button
+            onClick={handleAddClick}
+            type="button"
+            className="header__add-clothes-btn"
+          >
+            + add clothes
+          </button>
+          <div className="header__user-container">
+            <Link to="/profile" className="header__username-link">
+              <p className="header__username">{displayName}</p>
+            </Link>
+            {currentUser.avatar ? (
+              <img
+                src={currentUser.avatar}
+                alt={displayName}
+                className="header__avatar"
+              />
+            ) : (
+              <div className="header__avatar-placeholder">{firstLetter}</div>
+            )}
+          </div>
+        </>
+      ) : (
+        <>
+          {" "}
+          <button
+            className="header__add-clothes-btn"
+            onClick={handleRegisterClick}
+          >
+            Sign up
+          </button>
+          <button
+            className="header__add-clothes-btn"
+            onClick={handleLoginClick}
+          >
+            Log in
+          </button>{" "}
+        </>
+      )}
     </header>
   );
 }
