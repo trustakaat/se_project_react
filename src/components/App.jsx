@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import { apiKey } from "../utils/Keys.js";
-import { getItems, addItem, deleteItem } from "../utils/api";
+import { getItems, addItem, deleteItem, updateUserInfo } from "../utils/api";
 import { signup, signin, checkToken } from "../utils/auth";
 import Header from "./Header";
 import Main from "./Main";
@@ -18,6 +18,7 @@ import RegisterModal from "./RegisterModal.jsx";
 import Profile from "./Profile.jsx";
 import DeleteConfirmationModal from "./DeleteConfirmationModal.jsx";
 import ProtectedRoute from "./ProtectedRoute.jsx";
+import EditProfileModal from "./EditProfileModal.jsx";
 
 function App() {
   const [weatherData, setWeatherData] = useState({
@@ -62,6 +63,21 @@ function App() {
       .finally(() => setIsAuthChecked(true));
   }, []);
 
+  const handleEditProfileClick = () => {
+    setActiveModal("edit-profile");
+  };
+
+  const handleUpdateUser = ({ name, avatar }) => {
+    const token = localStorage.getItem("jwt");
+
+    updateUserInfo({ name, avatar }, token)
+      .then((updatedUser) => {
+        setCurrentUser(updatedUser);
+        closeActiveModal();
+      })
+      .catch(console.error);
+  };
+
   const handleLogin = ({ email, password }) => {
     return signin({ email, password })
       .then((res) => {
@@ -71,10 +87,11 @@ function App() {
         }
       })
       .then((user) => {
-        setCurrentUser(user);
-        setIsLoggedIn(true);
-        closeActiveModal();
-        //
+        if (user) {
+          setCurrentUser(user);
+          setIsLoggedIn(true);
+          closeActiveModal();
+        }
       })
       .catch(console.error);
   };
@@ -102,9 +119,9 @@ function App() {
   };
 
   const handleDeleteItem = (id) => {
-    const token = localStorage.getItem("jwt"); // NEW
+    const token = localStorage.getItem("jwt");
 
-    deleteItem(id, token) // CHANGED
+    deleteItem(id, token)
       .then(() => {
         setClothingItems((prevItems) =>
           prevItems.filter((item) => item._id !== id),
@@ -220,6 +237,7 @@ function App() {
                       handleAddClick={handleAddClick}
                       handleCardClick={handleCardClick}
                       clothingItems={clothingItems}
+                      handleEditProfileClick={handleEditProfileClick}
                     />
                   </ProtectedRoute>
                 }
@@ -247,12 +265,17 @@ function App() {
             onRegister={handleRegistration}
           />
 
+          <EditProfileModal
+            isOpen={activeModal === "edit-profile"}
+            onClose={closeActiveModal}
+            onUpdateUser={handleUpdateUser}
+          />
+
           <ItemModal
             handleDeleteClick={handleDeleteClick}
             activeModal={activeModal}
             card={selectedCard}
             onClose={closeActiveModal}
-            checkToken={checkToken}
           />
           <DeleteConfirmationModal
             activeModal={activeModal}

@@ -6,10 +6,11 @@ export default function Profile({
   handleAddClick,
   handleCardClick,
   clothingItems,
+  handleEditProfileClick,
 }) {
   return (
     <div className="profile_page">
-      <SideBar />
+      <SideBar handleEditProfileClick={handleEditProfileClick} />
       <ClothesSection
         handleAddClick={handleAddClick}
         handleCardClick={handleCardClick}

@@ -31,3 +31,14 @@ export function deleteItem(id, token) {
     },
   }).then(checkResponse);
 }
+
+export function updateUserInfo({ name, avatar }, token) {
+  return fetch(`${baseUrl}/users/me`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+      authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ name, avatar }),
+  }).then(checkResponse);
+}

@@ -3,7 +3,7 @@ import "../blocks/SideBar.css";
 import { useContext } from "react";
 import CurrentUserContext from "../contexts/CurrentUserContext.js";
 
-export default function SideBar({}) {
+export default function SideBar({ handleEditProfileClick }) {
   const currentUser = useContext(CurrentUserContext);
   const displayName = (currentUser.name || "")
     .split(" ")
@@ -19,6 +19,13 @@ export default function SideBar({}) {
         />
         <p className="sidebar__username">{displayName}</p>
       </div>
+      <button
+        type="button"
+        className="sidebar__edit-btn"
+        onClick={handleEditProfileClick}
+      >
+        Edit profile
+      </button>
     </aside>
   );
 }
