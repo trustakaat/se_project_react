@@ -28,8 +28,8 @@ const EditProfileModal = ({ isOpen, onUpdateUser, onClose }) => {
 
   return (
     <ModalWithForm
-      buttonText="Edit Profile"
-      title="Edit Profile"
+      buttonText="Save changes"
+      title="Change profile data"
       onClose={onClose}
       onAddItem={handleSubmit}
       isOpen={isOpen}

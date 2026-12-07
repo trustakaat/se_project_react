@@ -7,14 +7,20 @@ export default function Profile({
   handleCardClick,
   clothingItems,
   handleEditProfileClick,
+  onCardLike,
+  onSignOut,
 }) {
   return (
     <div className="profile_page">
-      <SideBar handleEditProfileClick={handleEditProfileClick} />
+      <SideBar
+        handleEditProfileClick={handleEditProfileClick}
+        onSignOut={onSignOut}
+      />
       <ClothesSection
         handleAddClick={handleAddClick}
         handleCardClick={handleCardClick}
         clothingItems={clothingItems}
+        onCardLike={onCardLike}
       />
     </div>
   );

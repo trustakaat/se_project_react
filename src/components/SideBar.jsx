@@ -1,9 +1,8 @@
-import Avatar from "../assets/avatar.svg";
 import "../blocks/SideBar.css";
 import { useContext } from "react";
 import CurrentUserContext from "../contexts/CurrentUserContext.js";
 
-export default function SideBar({ handleEditProfileClick }) {
+export default function SideBar({ handleEditProfileClick, onSignOut }) {
   const currentUser = useContext(CurrentUserContext);
   const displayName = (currentUser.name || "")
     .split(" ")
@@ -24,7 +23,14 @@ export default function SideBar({ handleEditProfileClick }) {
         className="sidebar__edit-btn"
         onClick={handleEditProfileClick}
       >
-        Edit profile
+        Change profile data
+      </button>
+      <button
+        type="button"
+        className="sidebar__signout-btn"
+        onClick={onSignOut}
+      >
+        Log out
       </button>
     </aside>
   );

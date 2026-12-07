@@ -1,3 +1,9 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .sidebar__user-container {
   display: flex;
   align-items: center;
@@ -22,4 +28,27 @@
 }
 
 .sidebar__edit-btn {
+  white-space: nowrap;
+  margin: 24px 0 0;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
+
+.sidebar__signout-btn {
+  white-space: nowrap;
+  margin: 8px 0 0;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  padding: 0;
+  border: none;
+  cursor: pointer;
 }

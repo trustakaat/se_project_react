@@ -7,6 +7,7 @@ export default function ClothesSection({
   handleAddClick,
   handleCardClick,
   clothingItems,
+  onCardLike,
 }) {
   const currentUser = useContext(CurrentUserContext);
   const userItems = clothingItems.filter(
@@ -31,6 +32,7 @@ export default function ClothesSection({
               key={item._id}
               item={item}
               onCardClick={handleCardClick}
+              onCardLike={onCardLike}
             />
           );
         })}
