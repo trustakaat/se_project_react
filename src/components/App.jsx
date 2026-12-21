@@ -9,7 +9,7 @@ import {
   updateUserInfo,
   addCardLike,
   removeCardLike,
-} from "../utils/api";
+} from "../utils/Api";
 import { signup, signin, checkToken } from "../utils/auth";
 import Header from "./Header";
 import Main from "./Main";
@@ -37,7 +37,7 @@ function App() {
   const [activeModal, setActiveModal] = useState("");
   const [selectedCard, setSelectedCard] = useState({});
   const [clothingItems, setClothingItems] = useState([]);
-  const [toggle, setToggle] = useState(false);
+  const [tempScale, setTempScale] = useState(false);
   const [currentTemperatureUnit, setCurrentTemperatureUnit] = useState("F");
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [currentUser, setCurrentUser] = useState({});
@@ -46,7 +46,7 @@ function App() {
   const navigate = useNavigate();
 
   const handleToggleClick = () => {
-    setToggle(!toggle);
+    setTempScale(!tempScale);
   };
 
   useEffect(() => {

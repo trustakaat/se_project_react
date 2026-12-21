@@ -1,6 +1,6 @@
 import "../blocks/ItemCard.css";
-import likedIcon from "../assets/liked.svg";
-import DefaultLikeIcon from "../assets/default.svg";
+import likedIcon from "../assets/Liked.svg";
+import defaultLikeIcon from "../assets/Default.svg";
 import { useContext } from "react";
 import CurrentUserContext from "../contexts/CurrentUserContext.js";
 
@@ -19,10 +19,6 @@ function ItemCard({ item, onCardClick, onCardLike }) {
     onCardLike({ id: item._id, isLiked });
   };
 
-  const itemLikeButtonClassName = `card__like-btn ${
-    isLiked ? "card__like-btn_active" : ""
-  }`;
-
   return (
     <li className="card">
       <div className="card__header">
@@ -30,7 +26,7 @@ function ItemCard({ item, onCardClick, onCardLike }) {
         {currentUser._id && (
           <button type="button" className="card__like-btn" onClick={handleLike}>
             <img
-              src={isLiked ? likedIcon : DefaultLikeIcon}
+              src={isLiked ? likedIcon : defaultLikeIcon}
               alt={isLiked ? "Unlike" : "Like"}
             />
           </button>

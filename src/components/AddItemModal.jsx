@@ -60,7 +60,7 @@ const AddItemModal = ({ isOpen, onAddItem, onClose }) => {
           onChange={handleChange}
           required
         />
-        <span className="Modal__error" id="name-error">
+        <span className="Modal__error" id="imageUrl-error">
           {errors.imageUrl}
         </span>
       </label>
@@ -78,7 +78,7 @@ const AddItemModal = ({ isOpen, onAddItem, onClose }) => {
             required
           />{" "}
           Hot{" "}
-          <span className="Modal__error" id="name-error">
+          <span className="Modal__error" id="weather-error">
             {errors.weather}
           </span>
         </label>
@@ -94,7 +94,7 @@ const AddItemModal = ({ isOpen, onAddItem, onClose }) => {
             required
           />{" "}
           Warm{" "}
-          <span className="Modal__error" id="name-error">
+          <span className="Modal__error" id="weather-error">
             {errors.weather}
           </span>
         </label>
@@ -110,7 +110,7 @@ const AddItemModal = ({ isOpen, onAddItem, onClose }) => {
             required
           />{" "}
           Cold{" "}
-          <span className="Modal__error" id="name-error">
+          <span className="Modal__error" id="weather-error">
             {errors.weather}
           </span>
         </label>

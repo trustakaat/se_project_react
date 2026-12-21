@@ -46,15 +46,20 @@
   transition: color 0.2s ease;
 }
 
-
-.toggle-switch__checkbox:not(:checked) + .toggle-switch__label .toggle-switch__text_type_f {
+.toggle-switch__checkbox:not(:checked)
+  + .toggle-switch__label
+  .toggle-switch__text_type_f {
   color: #fff;
 }
 
-
-.toggle-switch__checkbox:checked + .toggle-switch__label .toggle-switch__circle {
+.toggle-switch__checkbox:checked
+  + .toggle-switch__label
+  .toggle-switch__circle {
   transform: translateX(28px);
 }
 
-.toggle-switch__checkbox:checked + .toggle-switch__label .toggle-switch__text_type_c {
+.toggle-switch__checkbox:checked
+  + .toggle-switch__label
+  .toggle-switch__text_type_c {
   color: #fff;
+}

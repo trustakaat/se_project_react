@@ -1,4 +1,4 @@
-import { checkResponse } from "./api";
+import { checkResponse } from "./Api";
 
 const baseUrl = "http://localhost:3001";
 

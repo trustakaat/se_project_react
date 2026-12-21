@@ -1,4 +1,4 @@
-import Logo from "../assets/Logo.svg";
+import logo from "../assets/Logo.svg";
 import "../blocks/Header.css";
 import ToggleSwitch from "./ToggleSwitch";
 import { Link } from "react-router-dom";
@@ -29,7 +29,7 @@ function Header({
     <header className="header">
       <div className="header__container-logo-date">
         <Link to="/">
-          <img src={Logo} alt="wtwr logo" className="header__logo" />
+          <img src={logo} alt="wtwr logo" className="header__logo" />
         </Link>{" "}
         <p className="header__d-and-l">
           {currentDate}, {weatherData.city}
