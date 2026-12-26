@@ -2,7 +2,7 @@ import ModalWithForm from "./ModalWithForm";
 import { useForm } from "../Hooks/useForm";
 import { useEffect } from "react";
 
-const RegisterModal = ({ isOpen, onRegister, onClose }) => {
+const RegisterModal = ({ isOpen, onRegister, onClose, onLoginClick }) => {
   const defaultValues = {
     name: "",
     avatar: "",
@@ -31,6 +31,15 @@ const RegisterModal = ({ isOpen, onRegister, onClose }) => {
       onAddItem={handleSubmit}
       isOpen={isOpen}
       isValid={isValid}
+      secondaryButton={
+        <button
+          type="button"
+          className="modal__secondary"
+          onClick={onLoginClick}
+        >
+          or Log In
+        </button>
+      }
     >
       <label htmlFor="register-email" className="modal__label">
         Email*

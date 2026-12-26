@@ -1,6 +1,7 @@
 import "../blocks/SideBar.css";
 import { useContext } from "react";
 import CurrentUserContext from "../contexts/CurrentUserContext.js";
+import UserAvatar from "./UserAvatar";
 
 export default function SideBar({ handleEditProfileClick, onSignOut }) {
   const currentUser = useContext(CurrentUserContext);
@@ -11,11 +12,7 @@ export default function SideBar({ handleEditProfileClick, onSignOut }) {
   return (
     <aside className="sidebar">
       <div className="sidebar__user-container">
-        <img
-          src={currentUser.avatar}
-          alt={currentUser.name}
-          className="sidebar__avatar"
-        />
+        <UserAvatar className="sidebar__avatar" />
         <p className="sidebar__username">{displayName}</p>
       </div>
       <button

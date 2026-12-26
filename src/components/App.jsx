@@ -49,6 +49,20 @@ function App() {
     setTempScale(!tempScale);
   };
 
+  const handleSignOut = () => {
+    localStorage.removeItem("jwt");
+    setIsLoggedIn(false);
+    setCurrentUser({});
+    navigate("/");
+  };
+
+  const handleApiError = (err) => {
+    if (err === "Error: 401") {
+      handleSignOut();
+    }
+    console.error(err);
+  };
+
   useEffect(() => {
     getItems()
       .then((data) => {
@@ -69,7 +83,7 @@ function App() {
         setIsLoggedIn(true);
         setCurrentUser(user);
       })
-      .catch(console.error)
+      .catch(handleApiError)
       .finally(() => setIsAuthChecked(true));
   }, []);
 
@@ -85,7 +99,7 @@ function App() {
         setCurrentUser(updatedUser);
         closeActiveModal();
       })
-      .catch(console.error);
+      .catch(handleApiError);
   };
 
   const handleLogin = ({ email, password }) => {
@@ -125,7 +139,7 @@ function App() {
         setClothingItems([itemToAdd, ...clothingItems]);
         closeActiveModal();
       })
-      .catch(console.error);
+      .catch(handleApiError);
   };
 
   const handleDeleteItem = (id) => {
@@ -138,7 +152,7 @@ function App() {
         );
         closeActiveModal();
       })
-      .catch(console.error);
+      .catch(handleApiError);
   };
 
   const handleCardLike = ({ id, isLiked }) => {
@@ -150,21 +164,14 @@ function App() {
               cards.map((item) => (item._id === id ? updatedCard : item)),
             );
           })
-          .catch((err) => console.error(err))
+          .catch(handleApiError)
       : removeCardLike(id, token)
           .then((updatedCard) => {
             setClothingItems((cards) =>
               cards.map((item) => (item._id === id ? updatedCard : item)),
             );
           })
-          .catch((err) => console.error(err));
-  };
-
-  const handleSignOut = () => {
-    localStorage.removeItem("jwt");
-    setIsLoggedIn(false);
-    setCurrentUser({});
-    navigate("/");
+          .catch(handleApiError);
   };
 
   const handleToggleSwitchChange = () => {
@@ -246,7 +253,7 @@ function App() {
             <Header
               handleAddClick={handleAddClick}
               weatherData={weatherData}
-              toggle={toggle}
+              tempScale={tempScale}
               handleToggleClick={handleToggleClick}
               handleLoginClick={handleLoginClick}
               handleRegisterClick={handleRegisterClick}
@@ -296,12 +303,14 @@ function App() {
             isOpen={activeModal === "login"}
             onClose={closeActiveModal}
             onLogin={handleLogin}
+            onRegisterClick={handleRegisterClick}
           />
 
           <RegisterModal
             isOpen={activeModal === "register"}
             onClose={closeActiveModal}
             onRegister={handleRegistration}
+            onLoginClick={handleLoginClick}
           />
 
           <EditProfileModal

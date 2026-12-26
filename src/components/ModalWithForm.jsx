@@ -11,6 +11,7 @@ function ModalWithForm({
   onClose,
   onAddItem,
   isValid,
+  secondaryButton,
 }) {
   return (
     <div className={`modal ${isOpen ? "modal_open" : ""}`} onClick={onClose}>
@@ -21,13 +22,16 @@ function ModalWithForm({
         </button>
         <form action="submit" onSubmit={onAddItem} className="modal__form">
           {children}
-          <button
-            type="submit"
-            disabled={!isValid}
-            className={`${isValid ? "modal__submit" : "modal__submit-disabled"}`}
-          >
-            {buttonText}
-          </button>
+          <div className="modal__actions">
+            <button
+              type="submit"
+              disabled={!isValid}
+              className={`${isValid ? "modal__submit" : "modal__submit-disabled"}`}
+            >
+              {buttonText}
+            </button>
+            {secondaryButton}
+          </div>
         </form>
       </div>
     </div>

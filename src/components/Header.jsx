@@ -4,13 +4,14 @@ import ToggleSwitch from "./ToggleSwitch";
 import { Link } from "react-router-dom";
 import { useContext } from "react";
 import CurrentUserContext from "../contexts/CurrentUserContext.js";
+import UserAvatar from "./UserAvatar";
 
 function Header({
   handleAddClick,
   handleRegisterClick,
   handleLoginClick,
   weatherData,
-  toggle,
+  tempScale,
   handleToggleClick,
 }) {
   const currentDate = new Date().toLocaleString("default", {
@@ -19,7 +20,6 @@ function Header({
   });
 
   const currentUser = useContext(CurrentUserContext);
-  const firstLetter = currentUser.name?.charAt(0).toUpperCase();
   const displayName = (currentUser.name || "")
     .split(" ")
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
@@ -36,7 +36,10 @@ function Header({
         </p>
       </div>
 
-      <ToggleSwitch toggle={toggle} handleToggleClick={handleToggleClick} />
+      <ToggleSwitch
+        tempScale={tempScale}
+        handleToggleClick={handleToggleClick}
+      />
       {currentUser.name ? (
         <>
           <button
@@ -50,15 +53,8 @@ function Header({
             <Link to="/profile" className="header__username-link">
               <p className="header__username">{displayName}</p>
             </Link>
-            {currentUser.avatar ? (
-              <img
-                src={currentUser.avatar}
-                alt={displayName}
-                className="header__avatar"
-              />
-            ) : (
-              <div className="header__avatar-placeholder">{firstLetter}</div>
-            )}
+
+            <UserAvatar className="header__avatar" />
           </div>
         </>
       ) : (

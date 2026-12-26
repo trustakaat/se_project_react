@@ -1,7 +1,7 @@
 import "../blocks/ToggleSwitch.css";
 import { useContext } from "react";
 import CurrentTemperatureUnitContext from "../contexts/CurrentTemperatureUnitContext";
-function ToggleSwitch({ toggle, handleToggleClick }) {
+function ToggleSwitch({ tempScale, handleToggleClick }) {
   const currentWeather = useContext(CurrentTemperatureUnitContext);
 
   const handleToggleEvent = () => {
@@ -13,7 +13,7 @@ function ToggleSwitch({ toggle, handleToggleClick }) {
     <div className="toggle-switch">
       <input
         onChange={handleToggleEvent}
-        checked={toggle}
+        checked={tempScale}
         type="checkbox"
         className="toggle-switch__checkbox"
         id="toggle-switch"
